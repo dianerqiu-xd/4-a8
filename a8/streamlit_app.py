@@ -47,7 +47,6 @@ image = load_default_image()
 image_source = "MNIST 示例图：assets/default_image.png"
 
 st.sidebar.image(image, caption=image_source, use_container_width=True)
-st.sidebar.info("本作业使用 MNIST/Fashion-MNIST 风格样本，不需要上传树、风景等自然图片。")
 
 tab_names = ['AE/VAE', '潜空间', 'GAN/扩散参数', '部署']
 tabs = st.tabs(tab_names)
