@@ -30,6 +30,7 @@ def ae_vae_compare(label: int = 3, beta: float = 0.8) -> dict:
     noise = np.random.default_rng(label).normal(0, 8 * beta, x.shape)
     vae = np.clip(vae.astype(float) + noise, 0, 255).astype(np.uint8)
     err = np.abs(ae.astype(float) - x.astype(float))
+    err = (err / (err.max() + 1e-8) * 255).astype(np.uint8)
     epochs = np.arange(1, 35)
     ae_loss = 0.75 * np.exp(-epochs / 8) + 0.045
     vae_loss = 0.82 * np.exp(-epochs / 10) + 0.08 + beta * 0.01

@@ -26,7 +26,18 @@ def load_default_image() -> np.ndarray:
 
 
 def show_array(arr, caption: str):
-    st.image(np.asarray(arr), caption=caption, use_container_width=True)
+    st.image(to_display_image(arr), caption=caption, use_container_width=True)
+
+
+def to_display_image(arr) -> np.ndarray:
+    img = np.asarray(arr)
+    if np.issubdtype(img.dtype, np.floating):
+        min_v = float(np.nanmin(img))
+        max_v = float(np.nanmax(img))
+        if min_v < 0.0 or max_v > 1.0:
+            img = (img - min_v) / (max_v - min_v + 1e-8)
+        img = np.nan_to_num(img, nan=0.0, posinf=1.0, neginf=0.0)
+    return img
 
 
 st.title("A8 生成模型与潜空间 Vibe Coding")
@@ -56,7 +67,7 @@ with tabs[0]:
     cols[0].image(res["input"], caption="输入", use_container_width=True)
     cols[1].image(res["ae"], caption="AE 重构", use_container_width=True)
     cols[2].image(res["vae"], caption="VAE 重构", use_container_width=True)
-    cols[3].image(res["err"], caption="误差热力图", use_container_width=True)
+    cols[3].image(to_display_image(res["err"]), caption="误差热力图", use_container_width=True)
     st.line_chart({"AE loss": res["ae_loss"], "VAE loss": res["vae_loss"]})
 
 with tabs[1]:
