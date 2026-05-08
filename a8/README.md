@@ -6,7 +6,7 @@
 
 - `streamlit_app.py`：Web 交互应用入口。
 - `src/core.py`：核心算法与演示逻辑源码。
-- `assets/default_image.jpg`：默认演示图片，可在应用中上传替换。
+- `assets/default_image.png`：默认 MNIST 示例图，用于说明本作业的数据集类型。
 - `outputs/screenshots/`：报告截图。
 - `reports/final_report.html` 与 `reports/final_report.pdf`：实验报告。
 - `reports/作业小结.md`：作业小结。
@@ -26,3 +26,7 @@
 ## 使用的 Agent / LLM
 
 - Codex GPT-5
+
+## 图片来源
+
+- `assets/default_image.png`：Wikimedia Commons `File:Mnist.png`，CC0 公共领域授权。

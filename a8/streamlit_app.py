@@ -18,7 +18,7 @@ st.set_page_config(page_title="A8 生成模型与潜空间 Vibe Coding", layout=
 
 
 def load_default_image() -> np.ndarray:
-    for name in ["default_image.jpg", "default_image.jpeg", "default_image.png"]:
+    for name in ["default_image.png", "default_image.jpg", "default_image.jpeg"]:
         path = ROOT / "assets" / name
         if path.exists():
             return np.asarray(Image.open(path).convert("RGB"))
@@ -43,15 +43,11 @@ def to_display_image(arr) -> np.ndarray:
 st.title("A8 生成模型与潜空间 Vibe Coding")
 st.caption("学生：裘典儿 2025213456 · Agent/LLM：Codex GPT-5")
 
-uploaded = st.sidebar.file_uploader("上传图片替换默认素材", type=["jpg", "jpeg", "png"])
-if uploaded:
-    image = np.asarray(Image.open(uploaded).convert("RGB"))
-    image_source = f"上传图片：{uploaded.name}"
-else:
-    image = load_default_image()
-    image_source = "默认图片：assets/default_image.jpg"
+image = load_default_image()
+image_source = "MNIST 示例图：assets/default_image.png"
 
 st.sidebar.image(image, caption=image_source, use_container_width=True)
+st.sidebar.info("本作业使用 MNIST/Fashion-MNIST 风格样本，不需要上传树、风景等自然图片。")
 
 tab_names = ['AE/VAE', '潜空间', 'GAN/扩散参数', '部署']
 tabs = st.tabs(tab_names)
@@ -59,7 +55,7 @@ tabs = st.tabs(tab_names)
 
 with tabs[0]:
     st.subheader("Autoencoder 与 VAE 重构对比")
-    st.image(image, caption=f"当前默认/上传素材预览：{image_source}", use_container_width=True)
+    st.image(image, caption=f"数据集示例预览：{image_source}", use_container_width=True)
     label = st.slider("样本编号", 0, 9, 3)
     beta = st.slider("VAE KL 权重 beta", 0.1, 2.0, 0.8, 0.1)
     res = core.ae_vae_compare(label, beta)
@@ -102,4 +98,4 @@ with tabs[-1]:
     st.subheader("部署说明")
     st.write("上传本文件夹到 GitHub 后，如果把该文件夹作为仓库根目录，Streamlit Cloud 的 Main file path 填 `streamlit_app.py`。")
     st.write("如果上传整个周四作业目录，则 Main file path 填 `a8/streamlit_app.py`。")
-    st.write("本应用保留上传控件，可用自己的图片替换默认素材。")
+    st.write("本应用使用内置 MNIST 风格样本和参数控件完成重构、潜空间、GAN 与 prompt 实验展示。")
